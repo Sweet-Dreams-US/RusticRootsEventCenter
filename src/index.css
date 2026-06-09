@@ -1,0 +1,266 @@
+@import "tailwindcss";
+
+/* =====================================================================
+   RUSTIC ROOTS — DESIGN SYSTEM
+   A vineyard-at-golden-hour palette. Earthy, romantic, editorial.
+   The site travels THROUGH color section by section:
+   wine → terracotta → sage → gold → dusk → cream.
+   ===================================================================== */
+
+@theme {
+  /* ---- Neutrals (warm, never cold gray) ---- */
+  --color-ink: #241319;        /* deep plum-black — primary text */
+  --color-espresso: #4a3328;   /* secondary warm brown text */
+  --color-cocoa: #6b5346;
+  --color-cream: #f6efe3;      /* primary warm paper */
+  --color-bone: #fcf8f0;       /* lightest surface */
+  --color-linen: #efe6d6;      /* card surface */
+  --color-sand: #e7d8c0;       /* muted divider / tan */
+  --color-stone: #cbb89c;
+
+  /* ---- Wine / Bordeaux (heritage signature) ---- */
+  --color-wine: #6f2640;
+  --color-wine-deep: #481325;
+  --color-merlot: #8a2b47;
+
+  /* ---- Terracotta / Earth ---- */
+  --color-clay: #c0603a;
+  --color-ember: #a8442a;
+
+  /* ---- Vine / Sage greens ---- */
+  --color-vine: #5e6b4a;
+  --color-sage: #93a07c;
+  --color-moss: #404a32;
+
+  /* ---- Gold / Honey (metallic accent) ---- */
+  --color-gold: #be8c3c;
+  --color-honey: #dda94b;
+
+  /* ---- Soft romance ---- */
+  --color-blush: #dca293;
+
+  /* ---- Dusk / Plum (night-event dark sections) ---- */
+  --color-dusk: #241726;
+  --color-plum: #3d2b41;
+
+  /* ---- Typography ---- */
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-script: "Pinyon Script", cursive;
+
+  /* ---- Radii ---- */
+  --radius-xl: 1.25rem;
+  --radius-2xl: 1.75rem;
+  --radius-3xl: 2.5rem;
+
+  /* ---- Easing ---- */
+  --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-soft: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* ---- Shadows (warm-tinted, not black) ---- */
+  --shadow-soft: 0 2px 8px -2px rgba(72, 19, 37, 0.08), 0 12px 32px -8px rgba(72, 19, 37, 0.12);
+  --shadow-lift: 0 8px 20px -6px rgba(72, 19, 37, 0.18), 0 24px 60px -12px rgba(72, 19, 37, 0.22);
+}
+
+/* =====================================================================
+   BASE
+   ===================================================================== */
+@layer base {
+  * {
+    border-color: color-mix(in oklab, var(--color-espresso) 14%, transparent);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-weight: 400;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    line-height: 1.02;
+    letter-spacing: -0.015em;
+    font-optical-sizing: auto;
+  }
+
+  ::selection {
+    background: var(--color-wine);
+    color: var(--color-bone);
+  }
+
+  /* Custom warm scrollbar */
+  ::-webkit-scrollbar { width: 12px; height: 12px; }
+  ::-webkit-scrollbar-track { background: var(--color-linen); }
+  ::-webkit-scrollbar-thumb {
+    background: color-mix(in oklab, var(--color-wine) 60%, var(--color-espresso));
+    border-radius: 999px;
+    border: 3px solid var(--color-linen);
+  }
+  ::-webkit-scrollbar-thumb:hover { background: var(--color-wine); }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+/* =====================================================================
+   TYPOGRAPHY HELPERS
+   ===================================================================== */
+.font-script {
+  font-family: var(--font-script);
+  font-weight: 400;
+}
+
+/* Eyebrow / kicker label — small caps, tracked out */
+.eyebrow {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.72rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+}
+
+.text-balance { text-wrap: balance; }
+.text-pretty { text-wrap: pretty; }
+
+/* Fluid display sizing */
+.display-xl { font-size: clamp(2.8rem, 9vw, 8rem); }
+.display-lg { font-size: clamp(2.4rem, 6vw, 5.5rem); }
+.display-md { font-size: clamp(2rem, 4.5vw, 3.75rem); }
+
+/* =====================================================================
+   LAYOUT HELPERS
+   ===================================================================== */
+.wrap { width: 100%; max-width: 80rem; margin-inline: auto; padding-inline: 1.5rem; }
+@media (min-width: 768px) { .wrap { padding-inline: 2.5rem; } }
+.wrap-narrow { max-width: 60rem; }
+
+/* =====================================================================
+   TEXTURE & ATMOSPHERE
+   ===================================================================== */
+
+/* Film-grain overlay — subtle organic noise, fixed across the viewport */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+}
+
+/* Paper grain for individual blocks */
+.paper-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+/* Decorative thin rule with a centered diamond */
+.rule-diamond {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: color-mix(in oklab, var(--color-gold) 80%, var(--color-espresso));
+}
+.rule-diamond::before,
+.rule-diamond::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: currentColor;
+  opacity: 0.5;
+}
+
+/* Animated text underline that draws on hover */
+.uline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1.5px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.5s var(--ease-out-soft);
+}
+.uline:hover { background-size: 100% 1.5px; }
+
+/* Gradient ink for accent words */
+.ink-gold {
+  background: linear-gradient(100deg, var(--color-honey), var(--color-gold) 45%, var(--color-clay));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Glassy frosted card (for overlays on imagery) */
+.glass {
+  background: color-mix(in oklab, var(--color-bone) 72%, transparent);
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+}
+
+/* =====================================================================
+   KEYFRAME ANIMATIONS (CSS-only, ambient)
+   ===================================================================== */
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-14px) rotate(2deg); }
+}
+.anim-float { animation: float-slow 7s var(--ease-in-out-soft) infinite; }
+
+@keyframes slow-zoom {
+  from { transform: scale(1.04); }
+  to { transform: scale(1.16); }
+}
+.anim-kenburns { animation: slow-zoom 18s ease-out forwards; }
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.anim-marquee { animation: marquee 32s linear infinite; }
+.anim-marquee-slow { animation: marquee 60s linear infinite; }
+
+@keyframes shimmer {
+  to { background-position: 200% center; }
+}
+
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--color-gold) 60%, transparent); }
+  70% { box-shadow: 0 0 0 14px transparent; }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+.anim-pulse-ring { animation: pulse-ring 2.4s var(--ease-out-soft) infinite; }
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(8px); }
+}
+.anim-bob { animation: bob 2s ease-in-out infinite; }
+
+/* Respect reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Hide scrollbar utility (for horizontal scrollers) */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
